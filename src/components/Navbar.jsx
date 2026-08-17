@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore.js';
 import { useThemeStore } from '../store/themeStore.js';
 import { useNotificationStore } from '../store/notificationStore.js';
+import logoImg from '../assets/logo.png';
 import {
   Menu,
   X,
@@ -12,7 +13,6 @@ import {
   LogOut,
   User as UserIcon,
   Search,
-  BookOpen,
 } from 'lucide-react';
 
 const Navbar = () => {
@@ -31,12 +31,16 @@ const Navbar = () => {
     }
   };
 
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login', { replace: true });
+  };
+
   const navLinks = [
     { label: 'Home', path: '/' },
     { label: 'Resources', path: '/resources' },
     { label: 'Community', path: '/community' },
     { label: 'Placements', path: '/placements' },
-    { label: 'Research', path: '/research' },
     { label: 'College Info', path: '/college' },
     { label: 'Marketplace', path: '/marketplace' },
   ];
@@ -48,9 +52,9 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex items-center">
             <Link to="/" className="flex items-center gap-2">
-              <BookOpen className="h-8 w-8 text-violet-500" />
+              <img src={logoImg} alt="MncSphere Logo" className="h-9 w-9 rounded-lg object-cover border border-violet-500/30 shadow-md" />
               <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
-                MnCHub
+                MncSphere
               </span>
             </Link>
           </div>
@@ -122,7 +126,7 @@ const Navbar = () => {
                   />
                 </Link>
                 <button
-                  onClick={logout}
+                  onClick={handleLogout}
                   className="p-1 text-gray-400 hover:text-rose-500 rounded-full"
                 >
                   <LogOut className="h-5 w-5" />
@@ -193,7 +197,7 @@ const Navbar = () => {
               </Link>
               <button
                 onClick={() => {
-                  logout();
+                  handleLogout();
                   setIsOpen(false);
                 }}
                 className="w-full text-left block px-3 py-2 rounded-md text-base font-medium text-rose-400 hover:text-rose-500 hover:bg-white/5"

@@ -54,7 +54,15 @@ const PlacementHub = () => {
 
   useEffect(() => { fetchExperiences(); }, []);
 
-  const openCreate = () => { setEditId(null); setForm(initialForm); setShowModal(true); };
+  const openCreate = () => {
+    if (!isAuthenticated) {
+      toast.error('Please log in to share your interview or OA experience');
+      return;
+    }
+    setEditId(null);
+    setForm(initialForm);
+    setShowModal(true);
+  };
 
   const openEdit = (exp) => {
     setEditId(exp._id);
@@ -113,7 +121,7 @@ const PlacementHub = () => {
           <h1 className="text-3xl font-extrabold text-white">Placements & Internships</h1>
           <p className="text-gray-400 mt-1">Access interview logs, OA experiences, DSA sheets, and career roadmaps.</p>
         </div>
-        {isAdmin && activeTab === 'experiences' && (
+        {activeTab === 'experiences' && (
           <button onClick={openCreate} className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white rounded-full font-medium transition-colors shadow-lg shadow-violet-500/20">
             <Plus className="h-4 w-4" /> Add Experience
           </button>
@@ -157,7 +165,7 @@ const PlacementHub = () => {
                         <span className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize ${VERDICT_COLORS[exp.verdict] || 'bg-white/5 text-gray-400'}`}>
                           {exp.verdict}
                         </span>
-                        {isAdmin && (
+                        {(isAdmin || (user && exp.author?._id === user._id)) && (
                           <>
                             <button onClick={() => openEdit(exp)} className="text-gray-400 hover:text-white transition-colors"><Edit className="h-4 w-4" /></button>
                             <button onClick={() => handleDelete(exp._id)} className="text-gray-400 hover:text-rose-500 transition-colors"><Trash2 className="h-4 w-4" /></button>

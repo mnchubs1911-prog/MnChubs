@@ -52,7 +52,18 @@ const Marketplace = () => {
 
   const handleFileChange = (e) => {
     if (e.target.files) {
-      setImages(Array.from(e.target.files));
+      const selectedFiles = Array.from(e.target.files);
+      const MAX_SIZE = 500 * 1024; // 500 KB limit
+      const oversized = selectedFiles.filter((file) => file.size > MAX_SIZE);
+
+      if (oversized.length > 0) {
+        toast.error('Image size must be 500KB or less per image.');
+        const validFiles = selectedFiles.filter((file) => file.size <= MAX_SIZE);
+        setImages(validFiles);
+        return;
+      }
+
+      setImages(selectedFiles);
     }
   };
 
@@ -370,7 +381,7 @@ const Marketplace = () => {
               {/* Image Picker (Only for Create) */}
               {!editId && (
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Upload Product Images</label>
+                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Upload Product Images (Max 500KB per file)</label>
                   <div className="border border-dashed border-white/10 hover:border-violet-500/30 rounded-xl p-4 text-center bg-white/5 cursor-pointer relative transition-colors">
                     <input
                       type="file"

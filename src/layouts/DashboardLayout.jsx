@@ -23,7 +23,6 @@ const DashboardLayout = () => {
     { label: 'Resources', path: '/resources', icon: FileText },
     { label: 'Community', path: '/community', icon: Users },
     { label: 'Placements', path: '/placements', icon: Briefcase },
-    { label: 'Research & Projects', path: '/research', icon: Lightbulb },
     { label: 'Marketplace', path: '/marketplace', icon: ShoppingBag },
   ];
 

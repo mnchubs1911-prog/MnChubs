@@ -112,7 +112,7 @@ const Register = () => {
           <h2 className="text-3xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
             Create Account
           </h2>
-          <p className="text-sm text-gray-400 mt-2">Join MnCHub to start sharing and downloading resources</p>
+          <p className="text-sm text-gray-400 mt-2">Join MncSphere to start sharing and downloading resources</p>
         </div>
 
         {error && (

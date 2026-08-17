@@ -96,7 +96,7 @@ const Login = () => {
           <h2 className="text-3xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
             Welcome Back
           </h2>
-          <p className="text-sm text-gray-400 mt-2">Log in to your MnCHub account to access resources</p>
+          <p className="text-sm text-gray-400 mt-2">Log in to your MncSphere account to access resources</p>
         </div>
 
         {error && (

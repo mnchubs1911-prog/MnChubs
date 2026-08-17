@@ -1,4 +1,4 @@
-export const APP_NAME = 'MnCHub';
+export const APP_NAME = 'MncSphere';
 export const APP_TAGLINE = 'Your College. Your Resources. One Platform.';
 export const APP_DESCRIPTION =
   'The ultimate college resource sharing platform. Share notes, PYQs, placement experiences, and connect with your college community.';

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MessageSquare, Users, Plus, X, Edit, Trash2, Search, BookOpen } from 'lucide-react';
 import api from '../../lib/api.js';
 import { useAuthStore } from '../../store/authStore.js';
@@ -14,6 +15,7 @@ const CATEGORY_COLORS = {
 const initialPostForm = { title: '', content: '', category: 'general', isAnonymous: false };
 
 const CommunityHub = () => {
+  const navigate = useNavigate();
   const { isAuthenticated, user } = useAuthStore();
   const isAdmin = user?.role === 'admin' || user?.role === 'moderator';
   const [activeTab, setActiveTab] = useState('forum');
@@ -41,7 +43,16 @@ const CommunityHub = () => {
 
   useEffect(() => { fetchPosts(); }, []);
 
-  const openCreate = () => { setEditId(null); setForm(initialPostForm); setShowModal(true); };
+  const openCreate = () => {
+    if (!isAuthenticated) {
+      toast.error('Please log in to submit a query / post');
+      navigate('/login');
+      return;
+    }
+    setEditId(null);
+    setForm(initialPostForm);
+    setShowModal(true);
+  };
 
   const openEdit = (post) => {
     setEditId(post._id);
@@ -89,9 +100,16 @@ const CommunityHub = () => {
   };
 
   const tabs = [
-    { key: 'forum', label: 'Ask Seniors Forum' },
-    { key: 'branch', label: 'Branch Boards' },
+    { key: 'forum', label: 'All Discussions' },
+    { key: 'ask-seniors', label: 'Ask Seniors' },
+    { key: 'branch-discussion', label: 'Branch Discussions' },
   ];
+
+  const filteredPosts = posts.filter(p => {
+    if (activeTab === 'ask-seniors') return p.category === 'ask-seniors' || p.category === 'doubt';
+    if (activeTab === 'branch-discussion') return p.category === 'branch-discussion';
+    return true;
+  });
 
   return (
     <div className="max-w-7xl mx-auto space-y-8">
@@ -100,11 +118,9 @@ const CommunityHub = () => {
           <h1 className="text-3xl font-extrabold text-white">Student Community</h1>
           <p className="text-gray-400 mt-1">Ask doubts, discuss topics, and connect with your branch peers.</p>
         </div>
-        {isAuthenticated && (
-          <button onClick={openCreate} className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white rounded-full font-medium transition-colors shadow-lg shadow-violet-500/20">
-            <Plus className="h-4 w-4" /> New Post
-          </button>
-        )}
+        <button onClick={openCreate} className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white rounded-full font-medium transition-colors shadow-lg shadow-violet-500/20">
+          <Plus className="h-4 w-4" /> Add Query / New Post
+        </button>
       </div>
 
       {/* Tabs */}

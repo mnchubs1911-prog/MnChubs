@@ -31,15 +31,56 @@
     color: white;
   }
 
+  :root {
+    color-scheme: light dark;
+  }
+
   body {
     overflow-x: hidden;
+    @apply bg-slate-950 text-slate-100 transition-colors duration-300;
+  }
+
+  html:not(.dark) body {
+    @apply bg-slate-50 text-slate-900;
+  }
+
+  html:not(.dark) nav {
+    @apply bg-white/90 border-slate-200 text-slate-900 shadow-sm;
+  }
+
+  html:not(.dark) aside {
+    @apply bg-white border-slate-200 text-slate-900;
+  }
+
+  html:not(.dark) .bg-\[\#0A0A1B\] {
+    background-color: #F8FAFC !important;
+  }
+
+  html:not(.dark) .bg-\[\#0F0F23\] {
+    background-color: #FFFFFF !important;
+  }
+
+  html:not(.dark) .text-white {
+    color: #0F172A !important;
+  }
+
+  html:not(.dark) .text-gray-400 {
+    color: #475569 !important;
+  }
+
+  html:not(.dark) .border-white\/10,
+  html:not(.dark) .border-white\/5 {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  html:not(.dark) .bg-white\/5 {
+    background-color: rgba(0, 0, 0, 0.03) !important;
   }
 
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #F8FAFC;
-    -webkit-box-shadow: 0 0 0px 1000px #1A1A2E inset;
+    -webkit-text-fill-color: inherit;
     transition: background-color 5000s ease-in-out 0s;
   }
 }
