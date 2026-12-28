@@ -5,6 +5,9 @@ import api from '../lib/api.js';
 
 const Home = () => {
   const [platformStats, setPlatformStats] = useState(null);
+  const [notices, setNotices] = useState([]);
+  const [noticesLoading, setNoticesLoading] = useState(true);
+  const [noticesError, setNoticesError] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -21,6 +24,34 @@ const Home = () => {
     };
 
     loadPlatformStats();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadNotices = async () => {
+      try {
+        const response = await api.get('/events', { params: { type: 'notice' } });
+        if (isMounted) {
+          setNotices(response.data.data.slice(0, 3));
+        }
+      } catch (error) {
+        console.error('Error loading college notices:', error);
+        if (isMounted) {
+          setNoticesError(true);
+        }
+      } finally {
+        if (isMounted) {
+          setNoticesLoading(false);
+        }
+      }
+    };
+
+    loadNotices();
 
     return () => {
       isMounted = false;
@@ -45,6 +76,7 @@ const Home = () => {
     {
       title: 'Academic Repository',
       description: 'Find semester-wise notes, previous year papers, lab records, and trusted subject materials.',
+      to: '/resources',
       icon: BookOpen,
       color: 'text-violet-400',
       surface: 'bg-violet-500/10',
@@ -52,6 +84,7 @@ const Home = () => {
     {
       title: 'Ask Seniors',
       description: 'Get advice from students across branches, ask questions, and find a mentor.',
+      to: '/community',
       icon: Users,
       color: 'text-purple-400',
       surface: 'bg-purple-500/10',
@@ -59,6 +92,7 @@ const Home = () => {
     {
       title: 'Placement Preparation',
       description: 'Learn from interview experiences, topic-wise practice, and student roadmaps.',
+      to: '/placements',
       icon: Briefcase,
       color: 'text-cyan-400',
       surface: 'bg-cyan-500/10',
@@ -66,6 +100,7 @@ const Home = () => {
     {
       title: 'Projects Showcase',
       description: 'Share what you are building, find collaborators, and discover your next idea.',
+      to: '/research',
       icon: Lightbulb,
       color: 'text-rose-400',
       surface: 'bg-rose-500/10',
@@ -73,6 +108,7 @@ const Home = () => {
     {
       title: 'College Bulletins',
       description: 'Stay up to date with academic schedules, notices, events, and scholarships.',
+      to: '/college',
       icon: GraduationCap,
       color: 'text-amber-400',
       surface: 'bg-amber-500/10',
@@ -80,6 +116,7 @@ const Home = () => {
     {
       title: 'Contribution Badges',
       description: 'Earn recognition for sharing useful resources and helping your community.',
+      to: '/dashboard',
       icon: ShieldCheck,
       color: 'text-emerald-400',
       surface: 'bg-emerald-500/10',
@@ -148,21 +185,36 @@ const Home = () => {
             All notices <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            { category: 'Exam alert', color: 'text-violet-700 bg-violet-50', title: 'Mid-semester exam schedule announced', detail: 'Timetable and seating plan published for MnC and CSE.' },
-            { category: 'Notice', color: 'text-cyan-800 bg-cyan-50', title: 'Course registration deadline extended', detail: 'Elective registration is open for 5th and 7th semesters.' },
-            { category: 'Event', color: 'text-emerald-800 bg-emerald-50', title: 'Annual hackathon and project expo', detail: 'Register your team for the campus hackathon.' },
-          ].map((notice) => (
-            <article key={notice.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${notice.color}`}>
-                {notice.category}
-              </span>
-              <h3 className="mt-4 font-semibold text-slate-900">{notice.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{notice.detail}</p>
-            </article>
-          ))}
-        </div>
+        {noticesLoading ? (
+          <p className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">Loading notices...</p>
+        ) : noticesError ? (
+          <p className="rounded-2xl border border-rose-200 bg-white p-6 text-sm text-rose-700">
+            Notices could not be loaded. Please visit College Info to try again.
+          </p>
+        ) : notices.length ? (
+          <div className="grid gap-4 md:grid-cols-3">
+            {notices.map((notice) => (
+              <article key={notice._id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
+                  notice.isImportant ? 'bg-rose-50 text-rose-700' : 'bg-violet-50 text-violet-700'
+                }`}>
+                  {notice.isImportant ? 'Important notice' : 'Notice'}
+                </span>
+                <h3 className="mt-4 font-semibold text-slate-900">{notice.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{notice.description}</p>
+                {notice.date && (
+                  <p className="mt-3 text-xs text-slate-500">
+                    Date: {new Date(notice.date).toLocaleDateString()}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+            No notices have been posted yet.
+          </p>
+        )}
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
@@ -177,13 +229,20 @@ const Home = () => {
           {features.map((feature) => {
             const Icon = feature.icon;
             return (
-              <article key={feature.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <Link
+                key={feature.title}
+                to={feature.to}
+                className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+              >
                 <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl ${feature.surface} ${feature.color}`}>
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-semibold text-slate-900">{feature.title}</h3>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-semibold text-slate-900 transition-colors group-hover:text-violet-700">{feature.title}</h3>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-violet-700" />
+                </div>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
-              </article>
+              </Link>
             );
           })}
         </div>
