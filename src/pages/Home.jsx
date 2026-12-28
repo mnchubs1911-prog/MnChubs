@@ -37,7 +37,10 @@ const Home = () => {
       try {
         const response = await api.get('/events', { params: { type: 'notice' } });
         if (isMounted) {
-          setNotices(response.data.data.slice(0, 3));
+          const latestNotices = response.data.data
+            .slice()
+            .sort((first, second) => new Date(second.createdAt) - new Date(first.createdAt));
+          setNotices(latestNotices.slice(0, 3));
         }
       } catch (error) {
         console.error('Error loading college notices:', error);
