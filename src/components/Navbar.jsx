@@ -1,23 +1,18 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore.js';
-import { useThemeStore } from '../store/themeStore.js';
 import { useNotificationStore } from '../store/notificationStore.js';
 import logoImg from '../assets/logo.png';
 import {
   Menu,
   X,
   Bell,
-  Sun,
-  Moon,
   LogOut,
-  User as UserIcon,
   Search,
 } from 'lucide-react';
 
 const Navbar = () => {
   const { isAuthenticated, user, logout } = useAuthStore();
-  const { theme, toggleTheme } = useThemeStore();
   const { unreadCount } = useNotificationStore();
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -53,7 +48,7 @@ const Navbar = () => {
           <div className="flex items-center">
             <Link to="/" className="flex items-center gap-2">
               <img src={logoImg} alt="MncSphere Logo" className="h-9 w-9 rounded-lg object-cover border border-violet-500/30 shadow-md" />
-              <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
+              <span className="bg-gradient-to-r from-violet-700 via-purple-700 to-cyan-700 bg-clip-text text-2xl font-bold text-transparent">
                 MncSphere
               </span>
             </Link>
@@ -107,14 +102,6 @@ const Navbar = () => {
               </Link>
             )}
 
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-1 text-gray-400 hover:text-white rounded-full transition-colors"
-            >
-              {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </button>
-
             {/* Auth Buttons / Profile */}
             {isAuthenticated ? (
               <div className="flex items-center gap-3">
@@ -152,12 +139,6 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              className="p-1 text-gray-400 hover:text-white"
-            >
-              {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-md text-gray-400 hover:text-white focus:outline-none"

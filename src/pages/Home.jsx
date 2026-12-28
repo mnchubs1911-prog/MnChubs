@@ -34,181 +34,158 @@ const Home = () => {
     };
 
     return [
-      {
-        label: 'Resources Uploaded',
-        value: formatStat(platformStats?.resourcesUploaded),
-        color: 'text-violet-400',
-      },
-      {
-        label: 'Active Students',
-        value: formatStat(platformStats?.activeStudents),
-        color: 'text-purple-400',
-      },
-      {
-        label: 'Senior Mentors',
-        value: formatStat(platformStats?.seniorMentors),
-        color: 'text-cyan-400',
-      },
-      {
-        label: 'Projects Showcased',
-        value: formatStat(platformStats?.projectsShowcased),
-        color: 'text-rose-400',
-      },
+      { label: 'Resources shared', value: formatStat(platformStats?.resourcesUploaded), color: 'text-violet-400' },
+      { label: 'Active students', value: formatStat(platformStats?.activeStudents), color: 'text-purple-400' },
+      { label: 'Senior mentors', value: formatStat(platformStats?.seniorMentors), color: 'text-cyan-400' },
+      { label: 'Projects showcased', value: formatStat(platformStats?.projectsShowcased), color: 'text-rose-400' },
     ];
   }, [platformStats]);
 
+  const features = [
+    {
+      title: 'Academic Repository',
+      description: 'Find semester-wise notes, previous year papers, lab records, and trusted subject materials.',
+      icon: BookOpen,
+      color: 'text-violet-400',
+      surface: 'bg-violet-500/10',
+    },
+    {
+      title: 'Ask Seniors',
+      description: 'Get advice from students across branches, ask questions, and find a mentor.',
+      icon: Users,
+      color: 'text-purple-400',
+      surface: 'bg-purple-500/10',
+    },
+    {
+      title: 'Placement Preparation',
+      description: 'Learn from interview experiences, topic-wise practice, and student roadmaps.',
+      icon: Briefcase,
+      color: 'text-cyan-400',
+      surface: 'bg-cyan-500/10',
+    },
+    {
+      title: 'Projects Showcase',
+      description: 'Share what you are building, find collaborators, and discover your next idea.',
+      icon: Lightbulb,
+      color: 'text-rose-400',
+      surface: 'bg-rose-500/10',
+    },
+    {
+      title: 'College Bulletins',
+      description: 'Stay up to date with academic schedules, notices, events, and scholarships.',
+      icon: GraduationCap,
+      color: 'text-amber-400',
+      surface: 'bg-amber-500/10',
+    },
+    {
+      title: 'Contribution Badges',
+      description: 'Earn recognition for sharing useful resources and helping your community.',
+      icon: ShieldCheck,
+      color: 'text-emerald-400',
+      surface: 'bg-emerald-500/10',
+    },
+  ];
+
   return (
-    <div className="relative overflow-hidden bg-[#0A0A1B] text-white">
-      {/* Background Orbs */}
-      <div className="absolute top-10 left-1/4 h-72 w-72 rounded-full bg-violet-600/10 blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-20 right-1/4 h-96 w-96 rounded-full bg-cyan-600/10 blur-[150px] pointer-events-none"></div>
-
-      {/* Hero Section */}
-      <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 text-center lg:pt-32">
-        <div className="max-w-3xl mx-auto flex flex-col gap-6">
-          <div className="inline-flex items-center gap-2 self-center bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-xs font-semibold text-violet-400">
-            <Zap className="h-4 w-4" /> Sharing resources just got smarter
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
-            Your College. Your Resources.{' '}
-            <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-              One Platform.
-            </span>
-          </h1>
-          <p className="text-lg text-gray-400 sm:text-xl">
-            MncSphere is a comprehensive resource sharing platform designed for students. Explore notes, PYQs, placement roadmaps, mentorship networks, and showcase your projects.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mt-4">
-            <Link
-              to="/resources"
-              className="px-8 py-3.5 bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 rounded-full font-medium transition-all shadow-lg shadow-violet-500/20 hover:scale-[1.02] flex items-center justify-center gap-2"
-            >
-              Explore Resources <ArrowRight className="h-5 w-5" />
-            </Link>
-            <Link
-              to="/college"
-              className="px-8 py-3.5 bg-white/5 border border-white/10 hover:bg-white/10 rounded-full font-medium transition-colors"
-            >
-              Academic Notices
-            </Link>
-          </div>
-
-          {/* Academic Notices Section Preview */}
-          <div className="mt-10 bg-white/5 border border-white/10 rounded-2xl p-6 text-left space-y-4 backdrop-blur-xl">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-violet-400 font-bold text-base">
-                <GraduationCap className="h-5 w-5" /> Latest Academic Notices & Bulletins
-              </div>
-              <Link to="/college" className="text-xs font-semibold text-cyan-400 hover:underline">
-                View All Notices &rarr;
-              </Link>
+    <div className="bg-slate-50 text-slate-900">
+      <section className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pt-12">
+        <div className="relative isolate overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-cover bg-center"
+            style={{
+              backgroundImage: 'linear-gradient(90deg, rgba(248,250,252,.98) 0%, rgba(248,250,252,.92) 48%, rgba(248,250,252,.72) 100%), url("https://cygnusadvertising.in/wp-content/uploads/2025/04/1.jpg")',
+              backgroundPosition: 'center 54%',
+            }}
+          />
+          <div className="max-w-3xl px-6 py-14 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/85 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm">
+              <Zap className="h-4 w-4" /> Your campus, all in one place
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div className="bg-white/5 border border-white/5 p-3.5 rounded-xl space-y-1">
-                <span className="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 font-semibold text-[10px] uppercase">Exam Alert</span>
-                <h4 className="font-semibold text-white text-sm line-clamp-1">Mid-Semester Exam Schedule Announced</h4>
-                <p className="text-gray-400">Timetable and seating plan published for MnC & CSE departments.</p>
-              </div>
-              <div className="bg-white/5 border border-white/5 p-3.5 rounded-xl space-y-1">
-                <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-semibold text-[10px] uppercase">Notice</span>
-                <h4 className="font-semibold text-white text-sm line-clamp-1">Course Registration Deadline Extended</h4>
-                <p className="text-gray-400">Elective course registration window extended for 5th & 7th semesters.</p>
-              </div>
-              <div className="bg-white/5 border border-white/5 p-3.5 rounded-xl space-y-1">
-                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold text-[10px] uppercase">Event</span>
-                <h4 className="font-semibold text-white text-sm line-clamp-1">Annual Hackathon & Project Expo</h4>
-                <p className="text-gray-400">Register your team for the campus hackathon. Cash prizes up to ₹50,000.</p>
-              </div>
+            <h1 className="text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+              Make college life
+              <span className="block bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-600 bg-clip-text text-transparent">
+                work better.
+              </span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+              MncSphere brings your notes, mentors, campus updates, and career prep together—built by students, for students.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link
+                to="/resources"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-purple-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:from-violet-500 hover:to-purple-500"
+              >
+                Explore resources <ArrowRight className="h-5 w-5" />
+              </Link>
+              <Link
+                to="/college"
+                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/90 px-7 py-3.5 font-semibold text-slate-700 transition hover:border-violet-300 hover:text-violet-700"
+              >
+                Academic notices
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Counter Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto mt-16 border-t border-white/5 pt-12">
+        <div className="mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-4 md:gap-6 md:p-7">
           {stats.map((stat) => (
-            <div key={stat.label}>
+            <div key={stat.label} className="px-2 py-1 text-center md:text-left">
               <p className={`text-3xl font-extrabold ${stat.color}`}>{stat.value}</p>
-              <p className="text-sm text-gray-400 mt-1">{stat.label}</p>
+              <p className="mt-1 text-sm text-slate-500">{stat.label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-            Features Built For Students
-          </h2>
-          <p className="text-gray-400 mt-2 text-sm">Everything you need to navigate through semester exams, internship preparation, and academic guides.</p>
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-violet-700">Campus updates</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Notices worth knowing</h2>
+          </div>
+          <Link to="/college" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900">
+            All notices <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {[
+            { category: 'Exam alert', color: 'text-violet-700 bg-violet-50', title: 'Mid-semester exam schedule announced', detail: 'Timetable and seating plan published for MnC and CSE.' },
+            { category: 'Notice', color: 'text-cyan-800 bg-cyan-50', title: 'Course registration deadline extended', detail: 'Elective registration is open for 5th and 7th semesters.' },
+            { category: 'Event', color: 'text-emerald-800 bg-emerald-50', title: 'Annual hackathon and project expo', detail: 'Register your team for the campus hackathon.' },
+          ].map((notice) => (
+            <article key={notice.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${notice.color}`}>
+                {notice.category}
+              </span>
+              <h3 className="mt-4 font-semibold text-slate-900">{notice.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{notice.detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {/* Card 1 */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-5 hover:scale-[1.01] hover:border-violet-500/30 transition-all flex flex-col gap-3">
-            <div className="h-10 w-10 rounded-lg bg-violet-500/10 flex items-center justify-center text-violet-400">
-              <BookOpen className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-semibold">Academic Repository</h3>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Browse semester-wise notes, previous year question papers (PYQs), end-semester guides, lab records, and subject reference materials.
-            </p>
-          </div>
-
-          {/* Card 2 */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-5 hover:scale-[1.01] hover:border-purple-500/30 transition-all flex flex-col gap-3">
-            <div className="h-10 w-10 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400">
-              <Users className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-semibold">Ask Seniors Forum</h3>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Connect directly with seniors from different branches. Ask doubt questions, request study sessions, or get mentor recommendations.
-            </p>
-          </div>
-
-          {/* Card 3 */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-5 hover:scale-[1.01] hover:border-cyan-500/30 transition-all flex flex-col gap-3">
-            <div className="h-10 w-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
-              <Briefcase className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-semibold">Placement & Internships</h3>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Read interview and online assessment logs shared by students. Prepare using topic-wise sheets and verified DSA roadmaps.
-            </p>
-          </div>
-
-          {/* Card 4 */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-5 hover:scale-[1.01] hover:border-rose-500/30 transition-all flex flex-col gap-3">
-            <div className="h-10 w-10 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400">
-              <Lightbulb className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-semibold">Projects Showcase</h3>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Upload your projects, collaborate on open-source repositories, seek team members, or browse ideas for your next hackathon.
-            </p>
-          </div>
-
-          {/* Card 5 */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-5 hover:scale-[1.01] hover:border-amber-500/30 transition-all flex flex-col gap-3">
-            <div className="h-10 w-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
-              <GraduationCap className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-semibold">College Bulletins</h3>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Keep track of official academic schedules, registrations, notices, exam dates, club recruitments, and scholarship updates.
-            </p>
-          </div>
-
-          {/* Card 6 */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-5 hover:scale-[1.01] hover:border-emerald-500/30 transition-all flex flex-col gap-3">
-            <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-semibold">Contribution Badges</h3>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Earn reputation points by sharing helpful resources or answering forum questions. Climb the leaderboard and unlock cool badges!
-            </p>
-          </div>
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="mb-8 max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-violet-700">Made for student life</p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Everything you need to move forward</h2>
+          <p className="mt-3 leading-7 text-slate-600">
+            From your next exam to your first internship, find the people and resources to help you get there.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <article key={feature.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl ${feature.surface} ${feature.color}`}>
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-semibold text-slate-900">{feature.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>

@@ -19,28 +19,6 @@ import {
 import Loader from '../../components/ui/Loader.jsx';
 import toast from 'react-hot-toast';
 
-const getDownloadFileName = (contentDisposition, fallbackName) => {
-  if (!contentDisposition) {
-    return fallbackName || 'download';
-  }
-
-  const utf8Match = contentDisposition.match(/filename\*=UTF-8''([^;]+)/i);
-  if (utf8Match) {
-    try {
-      return decodeURIComponent(utf8Match[1]);
-    } catch {
-      return utf8Match[1];
-    }
-  }
-
-  const plainMatch = contentDisposition.match(/filename="?([^";]+)"?/i);
-  if (plainMatch) {
-    return plainMatch[1];
-  }
-
-  return fallbackName || 'download';
-};
-
 const ResourceDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -110,11 +88,11 @@ const ResourceDetail = () => {
 
   const handleDownload = async () => {
     try {
-      const filename =
-        resource.originalName ||
-        resource.downloadName ||
-        resource.fileName ||
-        `${resource.title || 'download'}.${resource.fileExtension || 'pdf'}`;
+      const response = await api.get(`/resources/${resource._id}/download?json=true`);
+      const downloadUrl = response.data.url;
+      if (!downloadUrl) {
+        throw new Error('Download URL was not returned');
+      }
 
       // Optimistically update the local download counter
       setResource((prev) => ({
@@ -125,12 +103,8 @@ const ResourceDetail = () => {
         },
       }));
 
-      toast.success(`Downloading ${filename}`);
-
-      // Direct browser navigation to the backend streaming endpoint.
-      // The backend streams the file with a Content-Disposition attachment header,
-      // forcing a direct download in the background without opening a new tab.
-      window.location.href = `${api.defaults.baseURL}/resources/${resource._id}/download`;
+      toast.success(`Downloading ${response.data.filename || resource.title || 'resource'}`);
+      window.location.href = downloadUrl;
     } catch (error) {
       toast.error('Failed to start download. Please try again.');
       console.error('Download error:', error);

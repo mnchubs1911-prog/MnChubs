@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore.js';
 import { User, Mail, Lock, AlertCircle, ArrowRight, Phone, Chrome } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -13,6 +13,11 @@ const Register = () => {
   const [error, setError] = useState('');
   const { register, googleLogin, isLoading } = useAuthStore();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectLocation = location.state?.from;
+  const redirectPath = redirectLocation
+    ? `${redirectLocation.pathname}${redirectLocation.search || ''}${redirectLocation.hash || ''}`
+    : '/dashboard';
 
   const validatePhone = () => {
     if (!phone.trim()) {
@@ -47,7 +52,7 @@ const Register = () => {
     const result = await register(name, email, password, phone.trim());
     if (result.success) {
       toast.success('Registration successful! Please check your email for verification.');
-      navigate('/dashboard');
+      navigate(redirectPath, { replace: true });
     } else {
       setError(result.message);
       toast.error(result.message);
@@ -64,7 +69,7 @@ const Register = () => {
           sessionStorage.removeItem('mnchub_reg_phone');
           if (result.success) {
             toast.success('Signed in with Google!');
-            navigate('/dashboard');
+            navigate(redirectPath, { replace: true });
           } else {
             setError(result.message);
             toast.error(result.message);
@@ -89,7 +94,7 @@ const Register = () => {
         sessionStorage.removeItem('mnchub_reg_phone');
         if (result.success) {
           toast.success('Signed in with Google!');
-          navigate('/dashboard');
+          navigate(redirectPath, { replace: true });
         } else {
           setError(result.message);
           toast.error(result.message);
@@ -219,7 +224,7 @@ const Register = () => {
 
         <div className="text-center mt-8 pt-6 border-t border-white/5 text-sm text-gray-400">
           Already have an account?{' '}
-          <Link to="/login" className="text-violet-400 hover:underline font-semibold">
+          <Link to="/login" state={location.state} className="text-violet-400 hover:underline font-semibold">
             Sign in
           </Link>
         </div>

@@ -14,7 +14,10 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const redirectPath = location.state?.from?.pathname || '/dashboard';
+  const redirectLocation = location.state?.from;
+  const redirectPath = redirectLocation
+    ? `${redirectLocation.pathname}${redirectLocation.search || ''}${redirectLocation.hash || ''}`
+    : '/dashboard';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -197,7 +200,7 @@ const Login = () => {
 
         <div className="text-center mt-8 pt-6 border-t border-white/5 text-sm text-gray-400">
           Don't have an account?{' '}
-          <Link to="/register" className="text-violet-400 hover:underline font-semibold">
+          <Link to="/register" state={location.state} className="text-violet-400 hover:underline font-semibold">
             Sign up
           </Link>
         </div>

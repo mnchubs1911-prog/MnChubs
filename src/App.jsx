@@ -43,8 +43,22 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/resources" element={<ResourceList />} />
-          <Route path="/resources/:slug" element={<ResourceDetail />} />
+          <Route
+            path="/resources"
+            element={
+              <ProtectedRoute>
+                <ResourceList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/resources/:slug"
+            element={
+              <ProtectedRoute>
+                <ResourceDetail />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/community" element={<CommunityHub />} />
           <Route path="/placements" element={<PlacementHub />} />
           <Route path="/research" element={<ResearchHub />} />

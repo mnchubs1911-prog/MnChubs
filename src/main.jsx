@@ -16,19 +16,18 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           toastOptions={{
             duration: 4000,
             style: {
-              background: '#1A1A2E',
-              color: '#F8FAFC',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              backdropFilter: 'blur(20px)',
+              background: '#FFFFFF',
+              color: '#0F172A',
+              border: '1px solid #E2E8F0',
               borderRadius: '12px',
               padding: '16px',
-              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+              boxShadow: '0 8px 32px rgba(15, 23, 42, 0.12)',
             },
             success: {
-              iconTheme: { primary: '#10B981', secondary: '#F8FAFC' },
+              iconTheme: { primary: '#10B981', secondary: '#FFFFFF' },
             },
             error: {
-              iconTheme: { primary: '#F43F5E', secondary: '#F8FAFC' },
+              iconTheme: { primary: '#F43F5E', secondary: '#FFFFFF' },
             },
           }}
         />

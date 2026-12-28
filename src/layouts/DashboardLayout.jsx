@@ -27,12 +27,12 @@ const DashboardLayout = () => {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0A0A1B] text-white">
+    <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900">
       <Navbar />
       <div className="flex flex-grow pt-16">
         {/* Sidebar */}
         <aside
-          className={`bg-[#0F0F23] border-r border-white/5 transition-all duration-300 ${
+          className={`bg-white border-r border-slate-200 transition-all duration-300 ${
             collapsed ? 'w-16' : 'w-64'
           } hidden md:flex flex-col justify-between`}
         >

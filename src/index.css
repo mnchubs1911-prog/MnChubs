@@ -27,17 +27,17 @@
   }
 
   ::selection {
-    background: rgba(139, 92, 246, 0.4);
-    color: white;
+    background: rgba(139, 92, 246, 0.2);
+    color: #1e1b4b;
   }
 
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
   }
 
   body {
     overflow-x: hidden;
-    @apply bg-slate-950 text-slate-100 transition-colors duration-300;
+    @apply bg-slate-50 text-slate-900 transition-colors duration-300;
   }
 
   html:not(.dark) body {
@@ -60,21 +60,95 @@
     background-color: #FFFFFF !important;
   }
 
+  html:not(.dark) .bg-\[\#0F0F23\]\/80 {
+    background-color: rgba(255, 255, 255, 0.94) !important;
+  }
+
   html:not(.dark) .text-white {
     color: #0F172A !important;
+  }
+
+  html:not(.dark) .text-white:is(
+    [class*="bg-gradient-to-r"],
+    [class*="bg-violet-"],
+    [class*="bg-rose-"],
+    [class*="bg-cyan-"],
+    [class*="bg-emerald-"],
+    [class*="bg-indigo-"]
+  ) {
+    color: #FFFFFF !important;
+  }
+
+  html:not(.dark) .text-gray-300 {
+    color: #475569 !important;
   }
 
   html:not(.dark) .text-gray-400 {
     color: #475569 !important;
   }
 
+  html:not(.dark) .text-gray-500 {
+    color: #64748B !important;
+  }
+
+  html:not(.dark) .text-violet-300,
+  html:not(.dark) .text-violet-400 {
+    color: #6D28D9 !important;
+  }
+
+  html:not(.dark) .text-purple-300,
+  html:not(.dark) .text-purple-400 {
+    color: #7E22CE !important;
+  }
+
+  html:not(.dark) .text-cyan-300,
+  html:not(.dark) .text-cyan-400 {
+    color: #0E7490 !important;
+  }
+
+  html:not(.dark) .text-emerald-300,
+  html:not(.dark) .text-emerald-400 {
+    color: #047857 !important;
+  }
+
+  html:not(.dark) .text-rose-300,
+  html:not(.dark) .text-rose-400 {
+    color: #BE123C !important;
+  }
+
+  html:not(.dark) .text-amber-300,
+  html:not(.dark) .text-amber-400 {
+    color: #B45309 !important;
+  }
+
+  html:not(.dark) .from-white {
+    --tw-gradient-from: #0F172A var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgb(15 23 42 / 0) !important;
+  }
+
   html:not(.dark) .border-white\/10,
   html:not(.dark) .border-white\/5 {
-    border-color: rgba(0, 0, 0, 0.08) !important;
+    border-color: #E2E8F0 !important;
   }
 
   html:not(.dark) .bg-white\/5 {
-    background-color: rgba(0, 0, 0, 0.03) !important;
+    background-color: #F1F5F9 !important;
+  }
+
+  html:not(.dark) .bg-white\/10,
+  html:not(.dark) .bg-white\/15 {
+    background-color: #E2E8F0 !important;
+  }
+
+  html:not(.dark) input,
+  html:not(.dark) select,
+  html:not(.dark) textarea {
+    color-scheme: light;
+  }
+
+  html:not(.dark) option {
+    background-color: #FFFFFF;
+    color: #0F172A;
   }
 
   input:-webkit-autofill,

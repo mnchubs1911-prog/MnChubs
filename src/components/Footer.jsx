@@ -13,14 +13,14 @@ const WhatsAppIcon = ({ className }) => (
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0A0A1B] border-t border-white/5 pt-12 pb-6">
+    <footer className="bg-white border-t border-slate-200 pt-12 pb-6">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand Column */}
           <div className="flex flex-col gap-4">
             <Link to="/" className="flex items-center gap-2">
               <img src={logoImg} alt="MncSphere Logo" className="h-8 w-8 rounded-lg object-cover border border-violet-500/30 shadow-md" />
-              <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
+              <span className="bg-gradient-to-r from-violet-700 via-purple-700 to-cyan-700 bg-clip-text text-2xl font-bold text-transparent">
                 MncSphere
               </span>
             </Link>
