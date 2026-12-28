@@ -41,7 +41,7 @@ const ResourceDetail = () => {
   const [editSubject, setEditSubject] = useState('');
   const [submittingEdit, setSubmittingEdit] = useState(false);
 
-  const fetchResourceAndComments = async () => {
+  const fetchResource = async () => {
     try {
       const response = await api.get(`/resources/${slug}`);
       const resourceData = response.data.data;
@@ -57,22 +57,6 @@ const ResourceDetail = () => {
         setHasBookmarked(bookmarkedIds.includes(resourceData._id));
       }
 
-      // Fetch comments - mock for now
-      setComments([
-        {
-          _id: '1',
-          content: 'Very detailed notes. Helped me clear my mid-semester exams!',
-          author: { name: 'Aryan Sharma', avatar: null },
-          createdAt: new Date(Date.now() - 24 * 3600 * 1000),
-        },
-        {
-          _id: '2',
-          content: 'Could you please upload the lab records for CSE-204 as well?',
-          author: { name: 'Tanya Goel', avatar: null },
-          createdAt: new Date(Date.now() - 2 * 3600 * 1000),
-        }
-      ]);
-
     } catch (error) {
       console.error('Error fetching resource details:', error);
       toast.error('Failed to load resource details');
@@ -83,7 +67,8 @@ const ResourceDetail = () => {
   };
 
   useEffect(() => {
-    fetchResourceAndComments();
+    setComments([]);
+    fetchResource();
   }, [slug, user, navigate]);
 
   const handleDownload = async () => {
@@ -213,7 +198,7 @@ const ResourceDetail = () => {
       await api.put(`/resources/${resource._id}`, payload);
       toast.success('Resource updated successfully');
       setShowEditModal(false);
-      fetchResourceAndComments(); // Refetch to get updated data and possibly new slug
+      fetchResource();
     } catch (error) {
       console.error('Edit failed:', error);
       toast.error(error.response?.data?.message || 'Failed to update resource');
@@ -372,17 +357,21 @@ const ResourceDetail = () => {
 
         {/* Comments Feed */}
         <div className="space-y-4">
-          {comments.map((comment) => (
-            <div key={comment._id} className="p-4 bg-white/5 rounded-xl border border-white/5 space-y-2">
-              <div className="flex justify-between items-center text-xs">
-                <span className="font-semibold text-white">{comment.author.name}</span>
-                <span className="text-gray-400 flex items-center gap-1">
-                  <Clock className="h-3 w-3" /> {new Date(comment.createdAt).toLocaleDateString()}
-                </span>
+          {comments.length ? (
+            comments.map((comment) => (
+              <div key={comment._id} className="p-4 bg-white/5 rounded-xl border border-white/5 space-y-2">
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-semibold text-white">{comment.author.name}</span>
+                  <span className="text-gray-400 flex items-center gap-1">
+                    <Clock className="h-3 w-3" /> {new Date(comment.createdAt).toLocaleDateString()}
+                  </span>
+                </div>
+                <p className="text-sm text-gray-300">{comment.content}</p>
               </div>
-              <p className="text-sm text-gray-300">{comment.content}</p>
-            </div>
-          ))}
+            ))
+          ) : (
+            <p className="text-sm text-gray-500">No comments yet.</p>
+          )}
         </div>
       </div>
 
